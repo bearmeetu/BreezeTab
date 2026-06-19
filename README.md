@@ -97,9 +97,9 @@ BreezeTab 是一款 Chrome 浏览器新标签页替换扩展，旨在将浏览�
 
 ### 功能演示
 
-<video src="https://raw.githubusercontent.com/bearmeetu/BreezeTab/master/screenshots/showvideo.mp4" controls width="100%"></video>
-
 *展示内容：在线壁纸、统一搜索、快捷链接、音乐播放器与音频可视化。*
+
+![](https://github.com/bearmeetu/BreezeTab/tree/master/screenshots/showvideo.mp4)
 
 ***
 

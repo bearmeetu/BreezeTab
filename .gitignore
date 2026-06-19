@@ -1,6 +1,9 @@
 # Tolaria app files (machine-specific, never commit)
 .laputa/settings.json
 
+# opencode agent files
+.opencode/
+
 # macOS
 .DS_Store
 .AppleDouble

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BreezeTab</title>
+  <script src="theme-fouc.js"></script>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div id="bg-layer">
+    <div id="wallpaper"></div>
+    <div id="bg-video-wrap" class="hidden">
+      <video id="bg-video" muted loop playsinline></video>
+    </div>
+  </div>
+
+  <header id="top-bar">
+    <div id="top-left">
+      <button id="theme-btn" class="theme-btn" aria-label="Toggle theme" title="Toggle theme">
+        <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+    <div id="top-right">
+      <button id="settings-btn" class="icon-btn" aria-label="Settings" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+    <div id="time-display">
+      <div id="clock">--:--</div>
+      <div id="date"></div>
+      <div id="greeting"></div>
+    </div>
+
+    <div id="search-container">
+      <div id="search-engine-label">Google</div>
+      <div id="search-wrapper">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search or enter URL..."
+          autofocus
+          spellcheck="false"
+          autocomplete="off"
+        >
+        <button id="search-btn" class="icon-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+        </button>
+      </div>
+      <div id="search-hint">Tab to switch engine &middot; Enter to search</div>
+    </div>
+
+    <section id="quick-links-section">
+      <div id="link-grid"></div>
+      <button id="add-link-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Add shortcut
+      </button>
+    </section>
+  </main>
+
+  <footer id="music-bar">
+    <canvas id="music-viz"></canvas>
+    <div id="music-bar-inner">
+      <div id="music-empty-state">
+        <span>No music loaded</span>
+        <div id="music-empty-actions">
+          <button id="music-add-webdav" class="primary-btn">Add from WebDAV</button>
+          <button id="music-add-local" class="secondary-btn">Add Local Files</button>
+        </div>
+      </div>
+      <div id="music-controls" class="hidden">
+        <button id="music-prev" class="music-btn" aria-label="Previous track">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="19,20 9,12 19,4"/><line x1="5" y1="4" x2="5" y2="20" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button id="music-play" class="music-btn music-play-btn" aria-label="Play">
+          <svg id="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="7,3 21,12 7,21"/></svg>
+          <svg id="pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button id="music-next" class="music-btn" aria-label="Next track">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,4 15,12 5,20"/><line x1="19" y1="4" x2="19" y2="20" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+      </div>
+      <div id="music-info" class="hidden">
+        <span id="music-track-name"></span>
+        <span id="music-track-artist"></span>
+      </div>
+      <div id="music-progress-wrap" class="hidden">
+        <span id="music-time-current">0:00</span>
+        <div id="music-progress">
+          <div id="music-progress-bar"><div id="music-progress-fill"></div></div>
+        </div>
+        <span id="music-time-total">0:00</span>
+      </div>
+      <div id="music-dl-progress" class="hidden">
+        <div id="music-dl-bar"></div>
+      </div>
+      <div id="music-extra" class="hidden">
+        <button id="music-playlist-toggle" class="music-btn" aria-label="Playlist">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+        <button id="music-volume-btn" class="music-btn" aria-label="Volume">
+          <svg id="vol-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <input type="range" id="music-volume" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+      </div>
+    </div>
+  </footer>
+
+  <aside id="playlist-panel" class="hidden">
+    <div id="playlist-header">
+      <h3>Playlist</h3>
+      <div id="playlist-actions">
+        <button id="playlist-add-webdav" class="playlist-action-btn">WebDAV</button>
+        <button id="playlist-add-local" class="playlist-action-btn">Local</button>
+      </div>
+      <button id="playlist-close" class="icon-btn" aria-label="Close playlist">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div id="playlist-tracks"></div>
+    <div id="playlist-empty">
+      <p>No tracks yet.</p>
+      <p>Add music from WebDAV or your local files.</p>
+    </div>
+  </aside>
+
+  <aside id="webdav-dialog" class="hidden">
+    <div id="webdav-dialog-content">
+      <h3>Connect to WebDAV</h3>
+      <form id="webdav-form">
+        <label>Server URL
+          <input type="url" id="webdav-url" placeholder="https://example.com/dav" required>
+        </label>
+        <label>Username
+          <input type="text" id="webdav-user" placeholder="username">
+        </label>
+        <label>Password
+          <input type="password" id="webdav-pass" placeholder="password">
+        </label>
+        <div id="webdav-actions">
+          <button type="button" id="webdav-cancel" class="secondary-btn">Cancel</button>
+          <button type="submit" id="webdav-connect" class="primary-btn">Connect & Browse</button>
+        </div>
+      </form>
+      <div id="webdav-browser" class="hidden">
+        <div id="webdav-path"></div>
+        <div id="webdav-files"></div>
+        <div id="webdav-progress-wrap" class="hidden">
+          <div id="webdav-progress-bar"><div id="webdav-progress-fill"></div></div>
+        </div>
+        <div id="webdav-status"></div>
+      </div>
+    </div>
+  </aside>
+
+  <aside id="settings-overlay" class="hidden">
+    <div id="settings-panel">
+      <div id="settings-header">
+        <h2>Settings</h2>
+        <button id="settings-close" class="icon-btn" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div id="settings-body">
+        <div class="setting-group">
+          <label>Background</label>
+          <div class="bg-option-row">
+            <button id="bg-wallpaper" class="bg-option active">Wallpaper URL</button>
+            <button id="bg-image" class="bg-option">Upload Image</button>
+            <button id="bg-video-btn" class="bg-option">Upload Video</button>
+          </div>
+          <div id="bg-url-group">
+            <div class="input-row">
+              <input type="text" id="wallpaper-url" placeholder="https://picsum.photos/seed/breeze/1920/1080">
+              <button id="refresh-wallpaper" class="secondary-btn">Refresh</button>
+            </div>
+          </div>
+          <div id="bg-upload-group" class="hidden">
+            <input type="file" id="bg-file-input" accept="image/*,video/*" hidden>
+            <button id="bg-upload-btn" class="secondary-btn">Choose file</button>
+            <span id="bg-upload-name"></span>
+            <button id="bg-remove-btn" class="danger-btn hidden">Remove</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label for="theme-select">Theme</label>
+          <select id="theme-select">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+            <option value="auto">Auto (system)</option>
+          </select>
+        </div>
+        <div class="setting-group">
+          <label for="default-engine">Default search engine</label>
+          <select id="default-engine"></select>
+        </div>
+        <div class="setting-group">
+          <label>Custom search engines</label>
+          <div id="custom-engine-list"></div>
+          <div id="add-engine-row">
+            <input type="text" id="new-engine-name" placeholder="Name (e.g. Brave)">
+            <input type="text" id="new-engine-url" placeholder="URL (e.g. https://search.brave.com/search?q=)">
+            <button id="add-engine-btn" class="secondary-btn">Add</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label>Music source</label>
+          <div id="music-source-info">No tracks loaded.</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="edit-modal" class="hidden">
+    <div id="edit-modal-content">
+      <h3>Edit shortcut</h3>
+      <form id="edit-form">
+        <label>
+          Name
+          <input type="text" id="edit-name" placeholder="My Site" required>
+        </label>
+        <label>
+          URL
+          <input type="url" id="edit-url" placeholder="https://example.com" required>
+        </label>
+        <label>
+          Icon URL (optional)
+          <input type="url" id="edit-icon" placeholder="https://example.com/icon.png">
+        </label>
+        <div id="edit-modal-actions">
+          <button type="button" id="edit-delete" class="danger-btn">Delete</button>
+          <div>
+            <button type="button" id="edit-cancel" class="secondary-btn">Cancel</button>
+            <button type="submit" id="edit-save" class="primary-btn">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <audio id="audio-player" preload="auto"></audio>
+
+  <script src="newtab.js"></script>
+</body>
+</html>
